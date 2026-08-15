@@ -1,6 +1,7 @@
 mod models;
 mod db;
 mod handlers;
+mod auth;
 
 use actix_web::{web, App, HttpServer};
 use sqlx::postgres::PgPoolOptions;
@@ -23,9 +24,11 @@ async fn main() -> std::io::Result<()> {
     HttpServer::new(move || {
         App::new()
             .app_data(web::Data::new(pool.clone()))
-            .service(handlers::get_todos)
-            .service(handlers::add_todo)
-            .service(handlers::get_todo)
+            .service(handlers::todo_handlers::get_todos)
+            .service(handlers::todo_handlers::add_todo)
+            .service(handlers::todo_handlers::get_todo)
+            .service(handlers::auth_handlers::register)
+            .service(handlers::auth_handlers::login)
     })
         .bind(("127.0.0.1", 8080))?
         .run()
