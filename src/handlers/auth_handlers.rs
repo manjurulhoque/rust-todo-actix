@@ -5,7 +5,7 @@ use bcrypt::{hash, verify};
 use serde_json::json;
 use sqlx::{Pool, Postgres, Row};
 
-#[post("/auth/register")]
+#[post("/register")]
 pub async fn register(
     pool: web::Data<Pool<Postgres>>,
     req: web::Json<RegisterRequest>,
@@ -39,7 +39,7 @@ pub async fn register(
     }
 }
 
-#[post("/auth/login")]
+#[post("/login")]
 pub async fn login(
     pool: web::Data<Pool<Postgres>>,
     req: web::Json<LoginRequest>,
